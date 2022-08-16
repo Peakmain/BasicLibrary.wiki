@@ -1,5 +1,8 @@
 # BasicLibrary
 - BasicLibrary是基于kotlin+jetpack+mvvm封装的一套框架,提高Android开发效率
+- 项目地址：https://github.com/Peakmain/BasicLibrary
+- **使用文档链接:**https://github.com/Peakmain/BasicLibrary/wiki
+
 ### 功能介绍
 - MMKV的封装
 - 防止多次事件的处理
