@@ -8,7 +8,7 @@
 - LiveData实现事件分发总线
 - 项目地址：https://github.com/Peakmain/BasicLibrary
 ### 怎样使用
-#### Step 1. Add the JitPack repository to your build file
+**Step 1. Add the JitPack repository to your build file**
 
 Add it in your root build.gradle at the end of repositories:
 ```
@@ -28,7 +28,7 @@ dependencyResolutionManagement {
     }
 }
 ```
-#### Step 2. Add the dependency
+**Step 2. Add the dependency**
 ```
 	dependencies {
 	        implementation 'com.github.Peakmain:BasicLibrary:1.0.7'
@@ -36,7 +36,7 @@ dependencyResolutionManagement {
 ```
 
 ### 功能列表
-#### 1、集成BaseActivity
+#### 一、集成BaseActivity
 ```
 class XXActivity(override val layoutId: Int = 自定义布局) :
     BaseActivity<T : ViewDataBinding, E : BaseViewModel>() {
@@ -62,7 +62,7 @@ class MainViewModel : BaseViewModel() {
  Log.e("TAG","测试${getViewModel(MainViewModel::class.java)}")
 ```
 
-#### 2、集成BaseFragment
+#### 二、集成BaseFragment
 ```
 class XXFragment(override val layoutId: Int = 自定义布局) :
     BaseFragment<T : ViewDataBinding, E : BaseViewModel>() {
@@ -73,7 +73,7 @@ class XXFragment(override val layoutId: Int = 自定义布局) :
 ```
 - 其他性质和BaseActivity一样，不再阐述
 
-#### 3、MMKV的使用
+#### 三、MMKV的使用
 - 初始化
 在Application中添加如下代码即可
 ```
@@ -89,7 +89,7 @@ class XXFragment(override val layoutId: Int = 自定义布局) :
  PreferencesUtils.getInstance(this).getParam(key,defalutParams)//👈🏻key: String, defaultObject: Any?
 ```
 
-#### 4、防止多次点击事件的处理
+#### 四、防止多次点击事件的处理
 立即处理
 ```
         mBinding.tvTitle.click{
@@ -112,7 +112,7 @@ TextView事件的拆分
             //todo drawableRight的点击事件
         }
 ```
-#### 5、关于线程切换
+#### 五、关于线程切换
 切换到主线程
 ```
         mBinding.tvTitle.ktxRunOnUiThread { 
@@ -145,7 +145,7 @@ TextView事件的拆分
 
         }
 ```
-#### 5、View的抖动效果
+#### 六、View的抖动效果
 ```
 View.shakeAnimation( fromXDelta: Float = 0f,
                      toXDelta: Float = 5f,
@@ -154,7 +154,7 @@ View.shakeAnimation( fromXDelta: Float = 0f,
                      duration: Long = 500)
 ```
 
-#### 6、网络库的使用
+#### 七、网络库的使用
 - 推荐在ViewModel中进行初始化
 - 创建Service
 
@@ -202,7 +202,7 @@ private var api: WanAndroidApi = RetrofitManager.createService(WanAndroidApi::cl
         })
 ```
 
-#### 7、LiveData实现事件分发总线
+#### 八、LiveData实现事件分发总线
 - 注册或获取实例
 ```
 val rxBus = RxBus.instance.register<Int>("test")
@@ -215,7 +215,7 @@ val rxBus = RxBus.instance.register<Int>("test")
 ```
 val value=rxBus.value
 ```
-#### 8、CommonRecyclerDataBindingAdapter RecycleView在Binding的使用
+#### 九、CommonRecyclerDataBindingAdapter RecycleView在Binding的使用
 ```
 class TestAdapter(data: MutableList<String>, layoutManager: LinearLayoutManager) :
     CommonRecyclerDataBindingAdapter<String, RecyclerAdpterTestBinding>(
@@ -234,14 +234,14 @@ class TestAdapter(data: MutableList<String>, layoutManager: LinearLayoutManager)
 
 }
 ```
-#### 9、获取协程的全局异常
+#### 十、获取协程的全局异常
 ```
        GlobalCoroutineExceptionHandler().coroutineExceptionCallback={ context, exception->
             //context:CoroutineContext
 	    //exception:Throwable
         }
 ```
-#### 10、BindingAdapter的使用
+#### 十一、BindingAdapter的使用
 - ①、设置view的visibility是View.VISIBLE还是View.Gone
 ```
 	app:visibilityOrGone="@{!vm.isShow}"//true表示View.Visible,false则表示View.Gone
