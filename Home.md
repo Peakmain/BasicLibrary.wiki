@@ -4,12 +4,13 @@
 - **使用文档链接:** https://github.com/Peakmain/BasicLibrary/wiki
 
 ### 功能介绍
+- Activity Results API实现权限封装
 - MMKV的封装
 - 防止多次事件的处理
 - Retrofit封装实现网络解耦
 - 线程的切换，View的抖动效果
 - LiveData实现事件分发总线
-- 项目地址：https://github.com/Peakmain/BasicLibrary
+
 ### 怎样使用
 **Step 1. Add the JitPack repository to your build file**
 
@@ -34,7 +35,7 @@ dependencyResolutionManagement {
 **Step 2. Add the dependency**
 ```
 	dependencies {
-	        implementation 'com.github.Peakmain:BasicLibrary:1.0.7'
+	        implementation 'com.github.Peakmain:BasicLibrary:1.1.1'
 	}
 ```
 
@@ -263,6 +264,53 @@ class TestAdapter(data: MutableList<String>, layoutManager: LinearLayoutManager)
 ```
 	app:drawableLeftClick=""//drawableLeft的点击事件
 	app:drawableRightClick=""//drawableRight的点击事件
+```
+#### Activity Results API实现权限封装
+##### 是否授予权限
+```
+//判断单个权限
+PkPermission.isGranted(android.Manifest.permission.CAMERA)
+//判断多个权限
+PkPermission.isGranted(
+        arrayOf(
+            android.Manifest.permission.ACCESS_FINE_LOCATION,
+            android.Manifest.permission.ACCESS_COARSE_LOCATION,
+            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
+        )
+    )
+```
+##### 申请单个权限
+```
+            PkPermission.request(this, android.Manifest.permission.CAMERA, object : OnPermissionCallback {
+                override fun onGranted(permissions: Array<String>) {
+                    Log.e("TAG", "授予了权限:$permission")
+                }
+
+                override fun onDenied(permissions: Array<String>, never: Boolean) {
+                    Log.e("TAG", "是否永久:$never 拒绝了${permission}权限")
+                }
+
+            })
+```
+##### 申请多个权限
+```
+PkPermission.request(this, location, object : OnPermissionCallback {
+        override fun onGranted(permissions: Array<String>) {
+            //权限被授予了
+        }
+
+        override fun onDenied(permissions: Array<String>, never: Boolean) {
+            if (never) {
+                //权限被永久拒绝了
+            } else {
+                //权限第一次被拒绝
+            }
+        }
+    })
+```
+##### 跳转app设置界面
+```
+PkPermission.toAppSetting(this@MainActivity)
 ```
 #### 关于我
 - 简书([https://www.jianshu.com/u/3ff32f5aea98](https://www.jianshu.com/u/3ff32f5aea98))
