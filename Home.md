@@ -219,7 +219,7 @@ val rxBus = RxBus.instance.register<Int>("test")
 ```
 val value=rxBus.value
 ```
-#### 九、CommonRecyclerDataBindingAdapter RecycleView在Binding的使用
+#### 九、RecycleView在Binding的使用
 ```
 class TestAdapter(data: MutableList<String>, layoutManager: LinearLayoutManager) :
     CommonRecyclerDataBindingAdapter<String, RecyclerAdpterTestBinding>(
@@ -265,7 +265,7 @@ class TestAdapter(data: MutableList<String>, layoutManager: LinearLayoutManager)
 	app:drawableLeftClick=""//drawableLeft的点击事件
 	app:drawableRightClick=""//drawableRight的点击事件
 ```
-#### Activity Results API实现权限封装
+#### 十二、Activity Results API实现权限封装
 ##### 是否授予权限
 ```
 //判断单个权限
